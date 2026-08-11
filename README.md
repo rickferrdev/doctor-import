@@ -12,6 +12,9 @@ npm install doctor-import
 
 ## Usage
 
+By default, `doctor-import` does not print anything. It returns a typed result
+that you can handle in your own code:
+
 ```ts
 import { diagnoseImport } from "doctor-import";
 
@@ -33,6 +36,35 @@ const doctor = new DoctorImport();
 const result = await doctor.measure("lodash/fp");
 ```
 
+If you want terminal output with spinners and formatted build messages, pass the
+built-in output adapter:
+
+```ts
+import { ConsoleImportOutput, diagnoseImport } from "doctor-import";
+
+const result = await diagnoseImport("lodash", {
+	output: new ConsoleImportOutput(),
+});
+```
+
+For custom logging, implement only the output hooks you need:
+
+```ts
+import type { DoctorImportOutput } from "doctor-import";
+import { diagnoseImport } from "doctor-import";
+
+const output: DoctorImportOutput = {
+	step(step, message) {
+		console.log(`[${step}] ${message}`);
+	},
+	success(result) {
+		console.log(result.sizes);
+	},
+};
+
+await diagnoseImport("lodash", { output });
+```
+
 Example result:
 
 ```ts
@@ -45,6 +77,32 @@ Example result:
 	},
 }
 ```
+
+## API
+
+```ts
+diagnoseImport(importPath, options?)
+```
+
+Creates a `DoctorImport` instance and measures the package import.
+
+```ts
+new DoctorImport(options?).measure(importPath)
+```
+
+Use this when you want to keep a reusable instance.
+
+Public exports:
+
+- `diagnoseImport`
+- `DoctorImport`
+- `ConsoleImportOutput`
+- `APIPromise`
+- `DoctorImportOptions`
+- `DoctorImportOutput`
+- `DoctorImportResult`
+- `ImportSizes`
+- `OutputStep`
 
 ## What It Measures
 
