@@ -31,6 +31,9 @@
 	],
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
+	"bin": {
+		"doctor-import": "./dist/src/cli.js"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
