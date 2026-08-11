@@ -57,14 +57,10 @@
 		"access": "public"
 	},
 	"dependencies": {
-		"brotli-size": "^4.0.0",
-		"chalk": "^6.0.0",
 		"cli-spinners": "^3.4.0",
 		"esbuild": "^0.28.1",
 		"execa": "^9.6.0",
-		"gzip-size": "^7.0.0",
-		"ora": "^9.4.1",
-		"pretty-bytes": "^7.1.1"
+		"ora": "^9.4.1"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.7",
