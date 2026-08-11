@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-
 import { parseArgs, styleText } from "node:util";
 import packageJson from "../package.json" with { type: "json" };
 import { diagnoseImport } from "./doctor-import.js";

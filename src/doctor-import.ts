@@ -1,9 +1,7 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-import brotliSize from "brotli-size";
+import { rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { type BuildResult, build } from "esbuild";
 import { execa } from "execa";
-import { gzipSize } from "gzip-size";
 import type {
 	APIPromise,
 	DoctorImportOptions,
@@ -67,8 +65,8 @@ export class DoctorImport {
 			importPath: normalizedImportPath,
 			sizes: {
 				raw: outputFile.contents.byteLength,
-				gzip: await gzipSize(outputFile.text),
-				brotli: await brotliSize(outputFile.text),
+				gzip: this.utils.gzipSize(outputFile.text),
+				brotli: this.utils.brotliSize(outputFile.text),
 			},
 		};
 
@@ -80,14 +78,14 @@ export class DoctorImport {
 	private async writeTemporaryPackageJson(
 		tmpdir: string,
 	): APIPromise<void, Error> {
-		const filePath = path.join(tmpdir, "package.json");
+		const filePath = join(tmpdir, "package.json");
 		this.output.step?.(
 			"write-package",
 			"Writing package.json inside the temporary folder...",
 		);
 
 		try {
-			await fs.writeFile(filePath, JSON.stringify({ type: "module" }), {
+			await writeFile(filePath, JSON.stringify({ type: "module" }), {
 				encoding: "utf-8",
 				flush: true,
 			});
@@ -142,7 +140,7 @@ export class DoctorImport {
 				bundle: true,
 				platform: "browser",
 				minify: true,
-				outfile: path.join(importPath, "build.js"),
+				outfile: join(importPath, "build.js"),
 			});
 
 			this.output.buildMessages?.("warning", builder.warnings);
@@ -173,7 +171,7 @@ export class DoctorImport {
 		this.output.step?.("cleanup", "Removing temporary files...");
 
 		try {
-			await fs.rm(tmpdir, {
+			await rm(tmpdir, {
 				force: true,
 				recursive: true,
 			});
